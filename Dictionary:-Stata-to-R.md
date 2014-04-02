@@ -1,3 +1,5 @@
+The following table provides some quick translations of Stata commands into R.  Since R supports multiple data sets, we need to specify a specific data set to manipulate when using data accessing/modifying commands. We use mydata as the default data set to target. 
+
 Stata                         | R                                          | Description
 ------------------------------|--------------------------------------------|------------------------------
 insheet using "foo.csv", comma| mydata <- read.csv("foo.csv")              | Read csv file
@@ -8,7 +10,7 @@ if (x==y) {...}               | if (x==y) {...}                            | Ini
 reg y x if (x>0)              | lm(y~x, data=mydata[mydata$x>0,])          | Select a conditional subset of data
 forvalues i=1/100 {...}       | for (i in 1:100) {...}                     | Loop through integer values of i from 1 to 100
 foreach i in "a" "b" "c" {...}| for (i in c("a","b","c")) {...}            | Loop through a list of items
-di "..."                      | print("...")                               | Return values to screen
+di "Hello World"              | print("Hello World")                       | Prints "hello world" on screen
 do "mydofile.do"              | source("myRscript.R")                      | Call and run code file
 use "mydata.dta", clear       | load("mydata.Rdata")                       | Load saved workspace/data
 save "mydata.dta", replace    | save.image("mydata.Rdata")                 | Save current workspace/data
@@ -17,9 +19,13 @@ logit y x                     | summary(glm(y~x,data=mydata,family="binomial"))|
 probit y x                    | summary(glm(y~x,data=mydata,family=binomial(link = "probit")))| Perform probit maximum likelihood estimation
 sort x y                      | mydata[order(mydata$x, mydata$y),]         | Sort the data frame by variable x
 cor x y                       | cor(x,y)                                   | Produce a table of correlates between x and y
-help command                  | ?command OR help(command)                  | Load the help file on a command
+help command                  | 1. ?command <br> 2. help(command)          | Load the help file on a command
 edit                          | edit(mydata)                               | Open data editor window (not recommended)
 summarize                     | summary(mydata)                            | Provide summary values for data
 table x y                     | table(mydata$x,mydata$y)                   | Two way table
 hist x                        | hist(mydata$x)                             | Histogram of variable x
 scatter x y                   | plot x y                                   | Scatter plot of x on y
+list                          | mydata                                     | Print to screen all of the values of the data frame
+list in 1/5                   | 1. head(mydata) <br> 2. mydata[1:5,]       | Print to screen first 5 rows of data
+generate x2=x^2               | mydata$x2 <- mydata$x^2                    | Create a new variable x2 which is the square of x
+replace x=y1+y2               | 1. mydata$x <- mydata$y1 + mydata$y2 <br> 2.  mydata$x <- with(mydata, y1 + y2) | Change the x value of data to be equal to y1+y2
