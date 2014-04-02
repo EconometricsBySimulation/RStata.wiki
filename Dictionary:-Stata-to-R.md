@@ -29,3 +29,12 @@ list                          | mydata                                     | Pri
 list in 1/5                   | 1. head(mydata) <br> 2. mydata[1:5,]       | Print to screen first 5 rows of data
 generate x2=x^2               | mydata$x2 <- mydata$x^2                    | Create a new variable x2 which is the square of x
 replace x=y1+y2               | 1. mydata$x <- mydata$y1 + mydata$y2 <br> 2.  mydata$x <- with(mydata, y1 + y2) | Change the x value of data to be equal to y1+y2
+for i=1/10 {<br> di `i' <br> } | for (i in 1:10) print(i)                  | Print count from 1 to 10
+replace x=0 if x<0             | mydata$x[mydata$x<0] <- 0                 | Replace all values of x less than 0 with zero
+drop if x>100                  | mydata <- mydata[!mydata$x>100,]          | Drop observations with x greater than 100
+keep if x<100                  | mydata <- mydata[mydata$x<100,]           | Keep observations with x less than 100
+drop x                         | mydata$x <- NULL                          | Drop variable x from the data
+keep x                         | mydata <- mydata$x                        | Keep only x in the data
+append using "mydata2.dta"     | mydata <- rbind(mydata, mydata2)          | Append mydata2 to mydata
+merge 1:1 index using "mydata2.dta" | merge(mydata,mydata2,index)          | Merge two data sets together by index variable(s)
+set obs 1000 <br> gen x=rnormal() | mydata$x <- rnorm(1000)                | Generate 1000 random normal draws
