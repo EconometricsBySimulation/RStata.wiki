@@ -38,3 +38,8 @@ keep x                         | mydata <- mydata$x                        | Kee
 append using "mydata2.dta"     | mydata <- rbind(mydata, mydata2)          | Append mydata2 to mydata
 merge 1:1 index using "mydata2.dta" | merge(mydata,mydata2,index)          | Merge two data sets together by index variable(s)
 set obs 1000 <br> gen x=rnormal() | mydata$x <- rnorm(1000)                | Generate 1000 random normal draws
+set obs 1000 <br> gen x=runiform() | mydata$x <- runif(1000)                | Generate 1000 random uniform draws
+set obs 1000 <br> gen x=rbinomial(10,.1) | mydata$x <- rbinom(1000, 10, .1) | Generate 1000 random binomial (10,.1) draws
+count                          | nrow(mydata)                               | Count the number of observations in the data
+foreach v of varlist * { <br> rename \`v' \`v'old <br> } | names(mydata) <- paste0(names(mydata),"old") | Rename all of the variables in the data ...old
+clear <br> set obs 100 <br> gen x=rnormal(100) <br> gen y=x*2 + rnormal(100)*5 | mydata<-data.frame(x=x<-rnorm(100), y=x*2 + rnorm(100)*5)| Simulate a new data set with y dependent upon x
