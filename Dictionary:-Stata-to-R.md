@@ -7,7 +7,7 @@ cd "mydirectory"              | setwd("mydirectory")                       | Cha
 reg y x1 x2                   | summary(lm(y~x1+x2, data=mydata))          | Ordinary least squares with constant
 reg y x1 x2, nocon            | summary(lm(y~x1+x2-1, data=mydata))        | Ordinary least squares without constant
 if (x==y) {...}               | if (x==y) {...}                            | Initial line condition use to evaluate whether a command(s) should be exectuted
-reg y x if (x>0)              | lm(y~x, data=mydata[mydata$x>0,])          | Select a conditional subset of data
+reg y x if (x>0)              | lm(y~x, data=subset(mydata,x>0))          | Select a conditional subset of data
 forvalues i=1/100 {...}       | for (i in 1:100) {...}                     | Loop through integer values of i from 1 to 100
 foreach i in "a" "b" "c" {...}| for (i in c("a","b","c")) {...}            | Loop through a list of items
 di "Hello World"              | print("Hello World")                       | Prints "hello world" on screen
