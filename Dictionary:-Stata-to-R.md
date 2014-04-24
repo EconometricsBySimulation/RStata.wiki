@@ -22,7 +22,7 @@ cor x y                       | cor(x,y)                                   | Pro
 help command                  | 1. ?command <br> 2. help(command)          | Load the help file on a command
 edit                          | edit(mydata)                               | Open data editor window (not recommended)
 summarize                     | summary(mydata)                            | Provide summary values for data
-table x y                     | table(mydata$x,mydata$y) # way one  <br>  ftable(y~x,data=mydata) # way two    | Two way table
+table x y                     | table(mydata$x,mydata$y) # 1.  <br>  ftable(y~x,data=mydata) # 2.   | Two way table
 hist x                        | hist(mydata$x)                             | Histogram of variable x
 scatter x y                   | plot x y                                   | Scatter plot of x on y
 list                          | mydata                                     | Print to screen all of the values of the data frame
@@ -31,8 +31,8 @@ generate x2=x^2               | mydata$x2 <- mydata$x^2                    | Cre
 replace x=y1+y2               | 1. mydata$x <- mydata$y1 + mydata$y2 <br> 2.  mydata$x <- with(mydata, y1 + y2) | Change the x value of data to be equal to y1+y2
 for i=1/10 {<br> di `i' <br> } | for (i in 1:10) print(i)                  | Print count from 1 to 10
 replace x=0 if x<0             | mydata$x[mydata$x<0] <- 0                 | Replace all values of x less than 0 with zero
-drop if x>100                  | mydata <- mydata[!mydata$x>100,]          | Drop observations with x greater than 100
-keep if x<100                  | mydata <- mydata[mydata$x<100,]           | Keep observations with x less than 100
+drop if x>100                  | mydata <- subset(mydata,!x>100)          | Drop observations with x greater than 100
+keep if x<100                  | mydata <- subset(mydata,x<100)           | Keep observations with x less than 100
 drop x                         | mydata$x <- NULL                          | Drop variable x from the data
 keep x                         | mydata <- mydata$x                        | Keep only x in the data
 append using "mydata2.dta"     | mydata <- rbind(mydata, mydata2)          | Append mydata2 to mydata
