@@ -22,7 +22,7 @@ cor x y                       | cor(x,y)                                   | Pro
 help command                  | 1. ?command <br> 2. help(command)          | Load the help file on a command
 edit                          | edit(mydata)                               | Open data editor window (not recommended)
 summarize                     | summary(mydata)                            | Provide summary values for data
-table x y                     | table(mydata$x,mydata$y)                   | Two way table
+table x y                     | table(mydata$x,mydata$y) # way one  <br>  ftable(y~x,data=mydata) # way two    | Two way table
 hist x                        | hist(mydata$x)                             | Histogram of variable x
 scatter x y                   | plot x y                                   | Scatter plot of x on y
 list                          | mydata                                     | Print to screen all of the values of the data frame
