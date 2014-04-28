@@ -46,3 +46,5 @@ clear <br> set obs 100 <br> gen x=rnormal(100) <br> gen y=x*2 + rnormal(100)*5 |
 egen id = group(x y)           | 1. within(mydata, {ID <- ave(ID, list(x, y), FUN=seq_along)}) <br> 2. mydata$ID <- with(mydata, ave(ID, list(x, y), FUN=seq_along)) <br> 3. mydata$ID <- ave(ID, list(mydata$x, mydata$y), FUN=seq_along)| Create an identifier ID from variables x and y
 
 Thanks to Sebastian Kranz I have been made aware of a document [RStata.pdf](http://www.princeton.edu/~otorres/RStata.pdf) by Oscar Torres-Reyna which provides a similar translation.
+
+Of course it is also worth considering purchasing Bob Muenchen's 542 page book ["R for Stata Users"](http://www.amazon.com/gp/product/1461425964/ref=as_li_ss_tl?ie=UTF8&camp=1789&creative=390957&creativeASIN=1461425964&linkCode=as2&tag=smartsimuleco-20)
