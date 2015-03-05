@@ -4,7 +4,7 @@ Stata                         | R                                          | Des
 ------------------------------|--------------------------------------------|------------------------------
 insheet using "foo.csv", comma names| mydata <- read.csv("foo.csv", header=TRUE)              | Read csv file
 cd "mydirectory"              | setwd("mydirectory")                       | Change working directories
-pwd                           | getwd()                                    | displays the working directory
+pwd                           | getwd()                                    | Display the working directory
 reg y x1 x2                   | summary(lm(y~x1+x2, data=mydata))          | Ordinary least squares with constant
 reg y x1 x2, nocon            | summary(lm(y~x1+x2-1, data=mydata))        | Ordinary least squares without constant
 if (x==y) {...}               | if (x==y) {...}                            | Initial line condition use to evaluate whether a command(s) should be exectuted
