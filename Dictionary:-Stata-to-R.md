@@ -2,6 +2,7 @@ The following table provides some quick translations of Stata commands into R.  
 
 Stata                         | R                                          | Description
 ------------------------------|--------------------------------------------|------------------------------
+cls                           | cat("\014")   -OR-   cat(rep("\n",50))     | Clears Stata output  / R console
 clear all                     | rm(list=ls())                              | Clears data, value labels, etc from memory
 insheet using "foo.csv", comma names| mydata <- read.csv("foo.csv", header=TRUE)              | Read csv file
 cd "mydirectory"              | setwd("mydirectory")                       | Change working directories
