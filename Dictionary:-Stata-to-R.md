@@ -24,6 +24,7 @@ sort x y                      | mydata[order(mydata$x, mydata$y),]         | Sor
 cor x y                       | cor(x,y)                                   | Produce a table of correlates between x and y
 help command                  | 1. ?command <br> 2. help(command)          | Load the help file on a command
 edit                          | edit(mydata)                               | Open data editor window (not recommended)
+browse                        | View(mydata)                               | Visually inspect the dataset
 summarize                     | summary(mydata)                            | Provide summary values for data
 table x y                     | table(mydata$x,mydata$y) # 1.  <br>  ftable(y~x,data=mydata) # 2.   | Two way table
 hist x                        | hist(mydata$x)                             | Histogram of variable x
